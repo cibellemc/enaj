@@ -107,6 +107,11 @@ async function montarFormulario() {
         botaoEnviar.disabled = true;
         return;
     }
+    if (!dados.inscricoes_abertas) {
+        form.classList.add('hidden');
+        document.getElementById('inscricoes-encerradas').classList.replace('hidden', 'flex');
+        return;
+    }
     document.getElementById('opcoes-juntas').append(
         ...dados.juntas.map((j) => criarOpcao('tpl-junta', j.valor, { sigla: j.sigla, estado: j.estado }))
     );
@@ -203,7 +208,9 @@ async function enviar(evento) {
             if (resposta.codigo) location.href = urlDoCard(resposta.codigo);
             return;
         }
-        if (resposta.erros) {
+        if (resposta.encerradas) {
+            location.reload();
+        } else if (resposta.erros) {
             mostrarErrosDosCampos(resposta.erros);
         } else if (resposta.ja_inscrito) {
             mostrarErroGeral(resposta.erro, {

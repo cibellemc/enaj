@@ -113,6 +113,17 @@
                 <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_300px]">
 
                     <div>
+                        <div id="inscricoes-encerradas" class="hidden flex-col items-center gap-3 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm sm:p-12">
+                            <span class="material-symbols-outlined text-5xl text-primary">event_busy</span>
+                            <h2 class="text-2xl font-bold text-gray-900">Inscrições encerradas</h2>
+                            <p class="max-w-md text-sm leading-relaxed text-gray-600">O prazo de inscrição para o 43º ENAJ terminou.
+                                Se você já se inscreveu, acesse sua inscrição com o e-mail para ver o seu card.</p>
+                            <button type="button" data-abrir-acesso
+                                class="mt-2 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-white hover:bg-opacity-90">
+                                <span class="material-symbols-outlined text-[20px]">badge</span>
+                                Acessar minha inscrição
+                            </button>
+                        </div>
                         <form id="form-inscricao" class="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm" novalidate>
                             <!-- Campo escondido contra robôs: pessoas não veem nem preenchem -->
                             <div class="hidden" aria-hidden="true">

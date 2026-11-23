@@ -10,6 +10,7 @@ bp = Blueprint("inscricoes", __name__, url_prefix="/api")
 
 MSG_MUITAS_TENTATIVAS = "Muitas tentativas. Tente novamente mais tarde."
 MSG_NAO_ENCONTRADA = "Inscrição não encontrada."
+MSG_ENCERRADAS = "As inscrições estão encerradas."
 
 
 def _json_do_corpo():
@@ -28,11 +29,14 @@ def health():
 
 @bp.get("/opcoes")
 def listar_opcoes():
-    return jsonify(ok=True, **opcoes.como_json())
+    return jsonify(ok=True, inscricoes_abertas=current_app.config["INSCRICOES_ABERTAS"], **opcoes.como_json())
 
 
 @bp.post("/inscricoes")
 def criar_inscricao():
+    if not current_app.config["INSCRICOES_ABERTAS"]:
+        return _erro(MSG_ENCERRADAS, 403, encerradas=True)
+
     dados = _json_do_corpo()
     if dados is None:
         return _erro("Dados inválidos.", 400)

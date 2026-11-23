@@ -2,6 +2,10 @@ import os
 
 DB_PATH = os.environ.get("DB_PATH", "/data/inscricoes.db")
 
+# Com INSCRICOES_ABERTAS=nao, a API recusa novas inscrições e a página mostra o aviso
+# de encerramento. Quem já se inscreveu continua acessando o card pelo e-mail.
+INSCRICOES_ABERTAS = os.environ.get("INSCRICOES_ABERTAS", "sim").strip().lower() in ("sim", "1", "true")
+
 # Tamanho máximo do corpo das requisições (o formulário é pequeno)
 MAX_CONTENT_LENGTH = 16 * 1024
 

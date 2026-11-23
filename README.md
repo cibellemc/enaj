@@ -89,6 +89,10 @@ docker compose up -d --build
 
 O site fica na porta 8081. O banco de inscrições fica no volume `enaj_data`.
 
+As inscrições estão encerradas por padrão: a página mostra o aviso de encerramento
+e a API recusa novas inscrições. Para reabrir, defina `INSCRICOES_ABERTAS=sim` no
+`.env` e rode de novo o `docker compose up -d`.
+
 ## Exportar as inscrições
 
 Duas opções, com o mesmo usuário e senha definidos no `.env`

@@ -8,6 +8,7 @@ from inscricoes import create_app, db
 
 def test_opcoes_do_formulario(client):
     dados = client.get("/api/opcoes").get_json()
+    assert dados["inscricoes_abertas"] is True
     assert len(dados["juntas"]) == 29
     assert dados["juntas"][0] == {"valor": "JUCEAC (Acre)", "sigla": "JUCEAC", "estado": "Acre"}
     assert [j["valor"] for j in dados["juntas"][-2:]] == ["Governo Federal", "Convidado"]
@@ -217,3 +218,16 @@ def test_migracao_do_banco_antigo(tmp_path, com_codigo):
 def test_inscricao_sem_junta_comercial(client, inscrever, junta):
     resposta = inscrever(junta=junta)
     assert resposta.status_code == 201
+
+
+def test_inscricoes_encerradas_recusam_nova_inscricao(app, client, inscrever):
+    codigo = inscrever().get_json()["codigo"]
+    app.config["INSCRICOES_ABERTAS"] = False
+
+    assert client.get("/api/opcoes").get_json()["inscricoes_abertas"] is False
+    resposta = inscrever(email="outra@x.com")
+    assert resposta.status_code == 403
+    assert resposta.get_json()["encerradas"] is True
+    # Quem já se inscreveu continua acessando o card
+    assert client.post("/api/inscricoes/acesso", json={"email": "maria@exemplo.com"}).get_json()["codigo"] == codigo
+    assert client.get(f"/api/inscricoes/{codigo}").status_code == 200

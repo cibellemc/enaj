@@ -18,6 +18,7 @@ def create_app(**sobrescritas):
         MAX_CONTENT_LENGTH=config.MAX_CONTENT_LENGTH,
         ADMIN_USUARIO=config.ADMIN_USUARIO,
         ADMIN_SENHA=config.ADMIN_SENHA,
+        INSCRICOES_ABERTAS=config.INSCRICOES_ABERTAS,
     )
     app.config.update(sobrescritas)
 

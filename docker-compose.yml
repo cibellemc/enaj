@@ -23,6 +23,8 @@ services:
     environment:
       - TZ=America/Fortaleza
       - DB_PATH=/data/inscricoes.db
+      # Para reabrir as inscrições, defina INSCRICOES_ABERTAS=sim no .env
+      - INSCRICOES_ABERTAS=${INSCRICOES_ABERTAS:-nao}
       # Usuário e senha da exportação (definidos no arquivo .env, fora do git)
       - ADMIN_USUARIO=${ADMIN_USUARIO:-admin}
       - ADMIN_SENHA=${ADMIN_SENHA:-}
